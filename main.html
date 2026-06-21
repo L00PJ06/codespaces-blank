@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu de Acessibilidade</title>
+  <style>
+    /* --- Estilos do Menu --- */
+    .accessibility-menu {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+      font-family: sans-serif;
+    }
+
+    /* Botão para abrir/fechar o menu */
+    .accessibility-toggle {
+      background-color: #005a9c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      font-size: 24px;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .accessibility-toggle:hover {
+      background-color: #003d6b;
+    }
+
+    /* Painel do menu (inicialmente escondido) */
+    .accessibility-panel {
+      display: none; /* Escondido por padrão */
+      position: absolute;
+      bottom: 60px;
+      right: 0;
+      background-color: white;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 20px;
+      min-width: 200px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .accessibility-panel.is-open {
+      display: block;
+    }
+
+    .accessibility-panel h3 {
+      margin-top: 0;
+      text-align: center;
+      color: #333;
+    }
+
+    .accessibility-panel ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .accessibility-panel li {
+      margin-bottom: 10px;
+    }
+
+    .accessibility-panel button {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      background-color: #f8f8f8;
+      cursor: pointer;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .accessibility-panel button:hover {
+      background-color: #e9e9e9;
+    }
+    
+    /* Para demonstrar foco no teclado */
+    .accessibility-panel button:focus-visible {
+      outline: 2px solid #005a9c;
+      outline-offset: 2px;
+    }
+
+    /* Efeito de alto contraste (exemplo) */
+    .high-contrast {
+      filter: contrast(150%);
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu de Acessibilidade -->
+  <nav class="accessibility-menu" aria-label="Menu de Acessibilidade">
+    <button class="accessibility-toggle" aria-expanded="false" aria-controls="acPanel">
+      ♿
+    </button>
+    <div id="acPanel" class="accessibility-panel" role="dialog" aria-modal="true">
+      <h3>Acessibilidade</h3>
+      <ul>
+        <li><button id="ac-libras">Ativar Tradutor de Libras</button></li>
+        <li><button id="ac-contrast">Ativar Alto Contraste</button></li>
+        <li><button id="ac-font-plus">Aumentar Fonte</button></li>
+        <li><button id="ac-font-minus">Diminuir Fonte</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Conteúdo do site (exemplo) -->
+  <main>
+    <h1>Bem-vindo ao site acessível!</h1>
+    <p>Este é um exemplo de conteúdo. O menu de acessibilidade no canto inferior direito permite ajustar a página para diferentes necessidades.</p>
+    <p><a href="#">Um link de exemplo.</a></p>
+  </main>
+
+  <script>
+    // --- Lógica do Menu ---
+    const toggleBtn = document.querySelector('.accessibility-toggle');
+    const panel = document.getElementById('acPanel');
+
+    // Abrir/fechar o menu
+    toggleBtn.addEventListener('click', function() {
+      const isOpen = panel.classList.toggle('is-open');
+      this.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Fechar o menu com a tecla ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+        panel.classList.remove('is-open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.focus();
+      }
+    });
+
+    // --- Funcionalidades de Exemplo ---
+    document.getElementById('ac-contrast').addEventListener('click', function() {
+      document.body.classList.toggle('high-contrast');
+    });
+
+    document.getElementById('ac-font-plus').addEventListener('click', function() {
+      // Lógica para aumentar a fonte em todo o site
+      const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+      document.body.style.fontSize = (currentSize * 1.1) + 'px';
+    });
+
+    document.getElementById('ac-font-minus').addEventListener('click', function() {
+      const currentSize = parseFloat(getComputedStyle(document.body).fontSize);
+      document.body.style.fontSize = (currentSize * 0.9) + 'px';
+    });
+
+    document.getElementById('ac-libras').addEventListener('click', function() {
+      alert('Aqui você integraria o script do VLibras ou Hand Talk. Exemplo: VLibras (https://www.vlibras.gov.br/)');
+      // Exemplo de como carregar o VLibras (coloque no HEAD do seu site)
+      // var script = document.createElement('script');
+      // script.src = "https://vlibras.gov.br/app/vlibras-plugin.js";
+      // document.head.appendChild(script);
+      // var div = document.createElement('div');
+      // div.setAttribute('vw', 'true');
+      // div.setAttribute('class', 'enabled');
+      // var innerDiv = document.createElement('div');
+      // innerDiv.setAttribute('vw-access-button', 'true');
+      // div.appendChild(innerDiv);
+      // var innerDiv2 = document.createElement('div');
+      // innerDiv2.setAttribute('vw-plugin-wrapper', 'true');
+      // div.appendChild(innerDiv2);
+      // document.body.appendChild(div);
+    });
+  </script>
+</body>
+</html>
