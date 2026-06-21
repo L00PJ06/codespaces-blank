@@ -1,0 +1,92 @@
+/**
+ * Animações Acessíveis
+ * Respeita prefers-reduced-motion para usuários com vertigem/enxaqueca
+ * 
+ * Conformidade WCAG:
+ * - 2.3.3: Animation from Interactions
+ */
+
+/* Transições normais (apenas se não reduzido movimento) */
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-menu-panel {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+  }
+
+  .a11y-menu-panel.a11y-open {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .a11y-menu-button {
+    transition: all 0.15s ease;
+  }
+
+  .a11y-menu-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .a11y-menu-toggle {
+    transition: all 0.2s ease;
+  }
+
+  .a11y-menu-toggle:hover {
+    transform: scale(1.05);
+  }
+}
+
+/* Sem transições quando prefers-reduced-motion é ativo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .a11y-menu-panel {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .a11y-menu-button {
+    transition: none;
+  }
+
+  .a11y-menu-button:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .a11y-menu-toggle {
+    transition: none;
+  }
+
+  .a11y-menu-toggle:hover {
+    transform: none;
+  }
+}
+
+/* Pulso sutil para indicar interatividade (opcional) */
+@keyframes a11y-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 90, 156, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 90, 156, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 90, 156, 0);
+  }
+}
+
+/* Focus ring mais visível */
+.a11y-menu-button:focus-visible {
+  outline: 2px solid #005a9c;
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 2px #005a9c;
+}

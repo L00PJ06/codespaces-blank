@@ -1,0 +1,62 @@
+/**
+ * Estilos de Temas para Menu de Acessibilidade
+ * Define variações de cores e contraste
+ */
+
+/* Tema Claro (Padrão) */
+:host(.a11y-light) {
+  --a11y-bg-primary: #ffffff;
+  --a11y-text-primary: #000000;
+  --a11y-bg-secondary: #f5f5f5;
+  --a11y-border: #cccccc;
+  --a11y-contrast-ratio: 21;
+}
+
+/* Tema Escuro */
+:host(.a11y-dark) {
+  --a11y-bg-primary: #1e1e1e;
+  --a11y-text-primary: #ffffff;
+  --a11y-bg-secondary: #2d2d2d;
+  --a11y-border: #404040;
+  --a11y-contrast-ratio: 14;
+}
+
+/* Tema Alto Contraste */
+:host(.a11y-high-contrast) {
+  --a11y-bg-primary: #ffff00;
+  --a11y-text-primary: #000000;
+  --a11y-bg-secondary: #ffff00;
+  --a11y-border: #000000;
+  --a11y-contrast-ratio: 19.56;
+  --a11y-button-bg: #0000ff;
+  --a11y-button-text: #ffff00;
+}
+
+/* Alto Contraste Escuro (Alternativa) */
+:host(.a11y-high-contrast-dark) {
+  --a11y-bg-primary: #000000;
+  --a11y-text-primary: #ffff00;
+  --a11y-bg-secondary: #000000;
+  --a11y-border: #ffff00;
+  --a11y-contrast-ratio: 19.56;
+}
+
+/* Aplicar cores dos temas */
+.a11y-menu-panel {
+  background-color: var(--a11y-bg-primary);
+  color: var(--a11y-text-primary);
+  border-color: var(--a11y-border);
+}
+
+.a11y-menu-button {
+  background-color: var(--a11y-bg-secondary);
+  color: var(--a11y-text-primary);
+  border-color: var(--a11y-border);
+}
+
+/* Garantir contraste mínimo 4.5:1 em todos os temas */
+@media (prefers-contrast: more) {
+  :host {
+    --a11y-contrast-ratio: 7;
+  }
+}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exemplo Simples - Menu de Acessibilidade</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background-color: #f5f5f5;
+    }
+
+    header {
+      background-color: #005a9c;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: white;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin-top: 30px;
+      margin-bottom: 15px;
+      font-size: 20px;
+      color: #005a9c;
+    }
+
+    p {
+      margin-bottom: 15px;
+      text-align: justify;
+    }
+
+    a {
+      color: #005a9c;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      text-decoration: none;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #005a9c;
+      outline-offset: 2px;
+    }
+
+    .info-box {
+      background-color: #e7f3ff;
+      border-left: 4px solid #005a9c;
+      padding: 15px;
+      margin: 20px 0;
+      border-radius: 4px;
+    }
+
+    footer {
+      background-color: #f0f0f0;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🎯 Menu de Acessibilidade Universal</h1>
+    <p>Exemplo Simples de Integração</p>
+  </header>
+
+  <main>
+    <h2>Bem-vindo!</h2>
+    <p>
+      Este é um exemplo simples de como o Menu de Acessibilidade funciona. 
+      Clique no ícone ♿ no canto inferior direito para abrir o menu de opções.
+    </p>
+
+    <div class="info-box">
+      <strong>ℹ️ Teste as funcionalidades:</strong>
+      <ul style="margin-top: 10px; margin-left: 20px;">
+        <li>🔤 Clique em "A+" para aumentar a fonte</li>
+        <li>🌙 Marque "Modo Escuro" para trocar de tema</li>
+        <li>⚫ Marque "Alto Contraste" para melhor legibilidade</li>
+        <li>⌨️ Pressione Tab para navegar pelo menu com teclado</li>
+        <li>⎋ Pressione Escape para fechar o menu</li>
+      </ul>
+    </div>
+
+    <h2>O que é Acessibilidade Web?</h2>
+    <p>
+      Acessibilidade web significa garantir que todos os usuários, incluindo pessoas com deficiência,
+      possam acessar e utilizar websites com facilidade. Isso inclui usuários:
+    </p>
+    <ul style="margin-left: 20px; margin-bottom: 15px;">
+      <li><strong>Cegos:</strong> Usam leitores de tela como NVDA e JAWS</li>
+      <li><strong>Surdos:</strong> Precisam de legendas e tradução para Libras</li>
+      <li><strong>Baixa visão:</strong> Precisam de aumento de fonte e alto contraste</li>
+      <li><strong>Mobilidade reduzida:</strong> Usam navegação por teclado</li>
+      <li><strong>Idosos:</strong> Beneficiam de interfaces claras e simples</li>
+    </ul>
+
+    <h2>Normas e Conformidade</h2>
+    <p>
+      Este menu segue rigorosamente:
+    </p>
+    <ul style="margin-left: 20px; margin-bottom: 15px;">
+      <li><strong>WCAG 2.2 Nível AA</strong> - Diretrizes internacionais de acessibilidade</li>
+      <li><strong>ABNT NBR 17225</strong> - Norma brasileira de acessibilidade web</li>
+      <li><strong>WAI-ARIA 1.2</strong> - Especificações técnicas para aplicações ricas</li>
+    </ul>
+
+    <h2>Funcionalidades do Menu</h2>
+    <p>O menu oferece:</p>
+    <ul style="margin-left: 20px; margin-bottom: 15px;">
+      <li>✅ Aumentar/Diminuir tamanho de fonte</li>
+      <li>✅ Modo Escuro e Modo Claro</li>
+      <li>✅ Alto Contraste para baixa visão</li>
+      <li>✅ Espaçamento aumentado (para dislexia)</li>
+      <li>✅ Redução de movimentos/animações</li>
+      <li>✅ Tradução para Libras (via VLibras)</li>
+      <li>✅ Navegação 100% por teclado</li>
+      <li>✅ Compatibilidade com leitores de tela</li>
+      <li>✅ Persistência de preferências</li>
+    </ul>
+
+    <h2>Links Úteis</h2>
+    <ul style="margin-left: 20px; margin-bottom: 15px;">
+      <li><a href="https://www.w3.org/WAI/WCAG22/quickref/">WCAG 2.2 Quick Reference</a></li>
+      <li><a href="https://www.w3.org/WAI/ARIA/apg/">WAI-ARIA Authoring Practices</a></li>
+      <li><a href="https://www.vlibras.gov.br/">VLibras - Tradutor para Libras</a></li>
+      <li><a href="https://www.nvaccess.org/">NVDA - Leitor de Tela Gratuito</a></li>
+    </ul>
+
+    <h2>Atalhos de Teclado</h2>
+    <p>
+      Você pode usar atalhos para acessar o menu rapidamente:
+    </p>
+    <ul style="margin-left: 20px; margin-bottom: 15px;">
+      <li><kbd>Alt</kbd> + <kbd>0</kbd> - Abrir/Fechar menu de acessibilidade</li>
+      <li><kbd>Tab</kbd> - Navegar dentro do menu</li>
+      <li><kbd>Enter</kbd> ou <kbd>Space</kbd> - Ativar botão</li>
+      <li><kbd>Escape</kbd> - Fechar menu</li>
+    </ul>
+
+    <h2>Feedback</h2>
+    <p>
+      Se encontrar algum problema ou tiver sugestões, abra uma issue no 
+      <a href="https://github.com/L00PJ06/Menu-Acessibilidade">repositório GitHub</a>.
+    </p>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 - Menu de Acessibilidade Universal | Projeto de IC em Acessibilidade Digital</p>
+  </footer>
+
+  <!-- ✨ Integração do Menu de Acessibilidade - Uma linha apenas! -->
+  <script src="dist/accessibility-menu.min.js"></script>
+</body>
+</html>

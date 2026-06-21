@@ -1,0 +1,14 @@
+# Normalizar line endings
+* text=auto
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+
+# Não normalizar binários
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
