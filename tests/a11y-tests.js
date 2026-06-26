@@ -11,7 +11,7 @@ const A11yTests = {
    * Teste 1: Verificar se menu tem aria-label no botão toggle
    */
   testAriaLabels: function() {
-    console.log('\n🧪 Teste 1: ARIA Labels');
+    console.log('\n Teste 1: ARIA Labels');
     const toggle = document.querySelector('[aria-label*="Acessibilidade"]');
     if (toggle) {
       console.log('  ✅ Botão toggle tem aria-label');
@@ -26,7 +26,7 @@ const A11yTests = {
    * Teste 2: Verificar contraste mínimo (simulado)
    */
   testContrast: function() {
-    console.log('\n🧪 Teste 2: Contraste Mínimo (WCAG 1.4.3)');
+    console.log('\n Teste 2: Contraste Mínimo (WCAG 1.4.3)');
     // Cores padrão do menu
     const primaryColor = '#005a9c';
     const bgLight = '#ffffff';
@@ -42,7 +42,7 @@ const A11yTests = {
    * Teste 3: Verificar foco visível
    */
   testFocusVisible: function() {
-    console.log('\n🧪 Teste 3: Foco Visível (WCAG 2.4.7)');
+    console.log('\n Teste 3: Foco Visível (WCAG 2.4.7)');
     const buttons = document.querySelectorAll('button');
     if (buttons.length > 0) {
       console.log('  ✅ ' + buttons.length + ' botões encontrados');
@@ -58,7 +58,7 @@ const A11yTests = {
    * Teste 4: Verificar HTML semântico
    */
   testSemanticHTML: function() {
-    console.log('\n🧪 Teste 4: HTML Semântico (WCAG 1.3.1)');
+    console.log('\n Teste 4: HTML Semântico (WCAG 1.3.1)');
     
     const hasButton = document.querySelector('button');
     const hasNav = document.querySelector('nav');
@@ -83,7 +83,7 @@ const A11yTests = {
    * Teste 5: Verificar localStorage (WCAG - persistência)
    */
   testLocalStorage: function() {
-    console.log('\n🧪 Teste 5: Persistência (localStorage)');
+    console.log('\n Teste 5: Persistência (localStorage)');
     
     try {
       localStorage.setItem('a11y-test', 'test');
@@ -104,7 +104,7 @@ const A11yTests = {
    * Teste 6: Verificar prefers-reduced-motion
    */
   testReducedMotion: function() {
-    console.log('\n🧪 Teste 6: Redução de Movimentos (WCAG 2.3.3)');
+    console.log('\n Teste 6: Redução de Movimentos (WCAG 2.3.3)');
     
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     if (prefersReduced.matches) {
@@ -120,7 +120,7 @@ const A11yTests = {
    * Teste 7: Verificar keyboard accessibility
    */
   testKeyboardAccessibility: function() {
-    console.log('\n🧪 Teste 7: Acessibilidade por Teclado (WCAG 2.1.1)');
+    console.log('\n Teste 7: Acessibilidade por Teclado (WCAG 2.1.1)');
     
     console.log('  ℹ️ Teste manual necessário:');
     console.log('    1. Pressione Tab para navegar');
@@ -135,7 +135,7 @@ const A11yTests = {
    * Teste 8: Verificar anúncios para leitores de tela
    */
   testScreenReaderAnnouncements: function() {
-    console.log('\n🧪 Teste 8: Anúncios para Leitor de Tela (WCAG 4.1.3)');
+    console.log('\n Teste 8: Anúncios para Leitor de Tela (WCAG 4.1.3)');
     
     const announcer = document.querySelector('[aria-live="polite"]');
     if (announcer) {
@@ -152,7 +152,7 @@ const A11yTests = {
    * Executar todos os testes
    */
   runAll: function() {
-    console.log('🚀 Iniciando Testes de Conformidade WCAG 2.2\n');
+    console.log(' Iniciando Testes de Conformidade WCAG 2.2\n');
     console.log('=' .repeat(60));
 
     const results = {
@@ -167,7 +167,7 @@ const A11yTests = {
     };
 
     console.log('\n' + '='.repeat(60));
-    console.log('\n📊 Resultado dos Testes:\n');
+    console.log('\n Resultado dos Testes:\n');
 
     let passed = 0;
     let total = Object.keys(results).length;
@@ -179,7 +179,7 @@ const A11yTests = {
     }
 
     const percentage = ((passed / total) * 100).toFixed(1);
-    console.log(`\n📈 Score: ${passed}/${total} (${percentage}%)`);
+    console.log(`\n Score: ${passed}/${total} (${percentage}%)`);
     console.log(`\n${passed === total ? '🎉 Todos os testes passaram!' : '⚠️ Alguns testes falharam'}\n`);
 
     return {
@@ -199,7 +199,7 @@ if (typeof module !== 'undefined' && module.exports) {
 // Auto-executar se rodando em navegador
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
-    console.log('\n💡 Para rodar testes, execute: A11yTests.runAll()\n');
+    console.log('\n Para rodar testes, execute: A11yTests.runAll()\n');
   });
 }
 

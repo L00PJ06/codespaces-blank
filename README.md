@@ -2,27 +2,26 @@
 
 > Um menu de acessibilidade **"plugável"** e conformante com **WCAG 2.2 (nível AA)** e **ABNT NBR 17225** para melhorar a experiência de usuários surdos, cegos, mudos e com outras deficiências.
 
-**Projeto:** Iniciação Científica em Acessibilidade Web  
-**Orientador:** [Seu Nome]  
+**Projeto:** Iniciação Científica em Acessibilidade Web    
 **Status:** Em desenvolvimento (Fase 1)
 
 ---
 
-## 🎯 Visão Geral
+##  Visão Geral
 
 Este projeto desenvolve um componente de acessibilidade **universal** que:
 
-✅ É **plugável** — um único script que qualquer site pode incorporar  
-✅ Segue **WCAG 2.2 AA** — conformidade com as principais normas internacionais  
-✅ Respeita **ABNT NBR 17225** — norma brasileira de acessibilidade web  
-✅ Funciona com **leitores de tela** (NVDA, JAWS, VoiceOver)  
-✅ É **100% acessível por teclado** — navegação sem mouse  
-✅ Integra **VLibras** — tradução automática para Libras (Língua Brasileira de Sinais)  
-✅ Oferece **múltiplas funcionalidades** — fonte, contraste, espaçamento, modo escuro, etc.
+ -É **plugável** — um único script que qualquer site pode incorporar  
+ -Segue **WCAG 2.2 AA** — conformidade com as principais normas internacionais  
+ -Respeita **ABNT NBR 17225** — norma brasileira de acessibilidade web  
+ -Funciona com **leitores de tela** (NVDA, JAWS, VoiceOver)  
+ -É **100% acessível por teclado** — navegação sem mouse  
+ -Integra **VLibras** — tradução automática para Libras (Língua Brasileira de Sinais)  
+ -Oferece **múltiplas funcionalidades** — fonte, contraste, espaçamento, modo escuro, etc.
 
 ---
 
-## 🎓 Contexto Científico
+##  Contexto Científico
 
 A **acessibilidade web é um direito humano**. Segundo dados da ONU:
 - ~1,3 bilhão de pessoas têm alguma deficiência visual
@@ -35,20 +34,20 @@ Este projeto contribui para **reduzir essa lacuna** através de pesquisa, desenv
 
 ---
 
-## 📋 Funcionalidades Essenciais (MVP)
+##  Funcionalidades Essenciais (MVP)
 
 | Funcionalidade | Conformidade | Status |
 |---|---|---|
-| Navegação por teclado (Tab, Enter, ESC, Setas) | WCAG 2.1.1 | 🟡 Parcial |
-| HTML semântico com ARIA | WCAG 1.3.1, 4.1.2 | 🟡 Parcial |
-| Alto Contraste | WCAG 1.4.3, 1.4.11 | ⚠️ TODO |
-| Aumentar/Diminuir Fonte | WCAG 1.4.4 | ⚠️ TODO |
-| Modo Escuro/Claro | Acessibilidade geral | ⚠️ TODO |
-| Espaçamento (linhas/letras) | WCAG 1.4.12 | ⚠️ TODO |
-| Redução de Movimentos | WCAG 2.3.3 | ⚠️ TODO |
-| Integração VLibras | WCAG 1.2.1 | ⚠️ TODO |
-| Atalhos de Teclado | WCAG 2.1.4 | ⚠️ TODO |
-| Persistência de Preferências | UX | ⚠️ TODO |
+| Navegação por teclado (Tab, Enter, ESC, Setas) | WCAG 2.1.1 |  Parcial |
+| HTML semântico com ARIA | WCAG 1.3.1, 4.1.2 |  Parcial |
+| Alto Contraste | WCAG 1.4.3, 1.4.11 |  TODO |
+| Aumentar/Diminuir Fonte | WCAG 1.4.4 |  TODO |
+| Modo Escuro/Claro | Acessibilidade geral |  TODO |
+| Espaçamento (linhas/letras) | WCAG 1.4.12 |  TODO |
+| Redução de Movimentos | WCAG 2.3.3 |  TODO |
+| Integração VLibras | WCAG 1.2.1 |  TODO |
+| Atalhos de Teclado | WCAG 2.1.4 |  TODO |
+| Persistência de Preferências | UX |  TODO |
 
 ---
 
@@ -65,7 +64,7 @@ npm install
 ```
 .
 ├── main.html                         # Arquivo atual (exemplo básico)
-├── AGENTS.md                         # Guia para agentes de IA 👈 LEIA PRIMEIRO
+├── AGENTS.md                         # Guia para agentes de IA  LEIA PRIMEIRO
 ├── .github/
 │   └── copilot-instructions.md       # Instruções Copilot para desenvolvimento
 ├── docs/
@@ -99,7 +98,7 @@ npm run check-bundle-size
 
 ---
 
-## 📚 Documentação
+##  Documentação
 
 - **[AGENTS.md](./AGENTS.md)** — Guia completo para agentes de IA (leia primeiro!)
 - **[.github/copilot-instructions.md](./.github/copilot-instructions.md)** — Instruções Copilot
@@ -108,7 +107,7 @@ npm run check-bundle-size
 
 ---
 
-## 🧪 Testes
+##  Testes
 
 ### Testes Automáticos
 ```bash
@@ -139,7 +138,7 @@ npm run test:keyboard
 
 ---
 
-## 📖 Como Integrar em Qualquer Site
+##  Como Integrar em Qualquer Site
 
 ```html
 <!-- Copiar e colar essa linha no </body> de qualquer site -->
@@ -152,7 +151,7 @@ Para mais detalhes: [docs/INTEGRATION.md](./docs/INTEGRATION.md) (a criar)
 
 ---
 
-## 🤝 Contribuir
+##  Contribuir
 
 Veja [CONTRIBUTING.md](./CONTRIBUTING.md) para diretrizes de desenvolvimento.
 
@@ -166,7 +165,7 @@ git commit -m "docs(api): documentar métodos públicos"
 
 ---
 
-## 🔍 Pesquisa e Referências
+##  Pesquisa e Referências
 
 - [WCAG 2.2 Specification](https://www.w3.org/TR/WCAG22/)
 - [ABNT NBR 17225](https://www.abnt.org.br/)
@@ -176,20 +175,20 @@ git commit -m "docs(api): documentar métodos públicos"
 
 ---
 
-## 📊 Timeline de Desenvolvimento
+##  Timeline de Desenvolvimento
 
 | Fase | Duração | Status | Descrição |
 |---|---|---|---|
-| **1. Pesquisa** | 2-3 semanas | 🟡 Em andamento | Revisão bibliográfica + estudo de normas |
-| **2. Arquitetura** | 2-3 semanas | ⚠️ TODO | Design técnico + prototipação |
-| **3. Desenvolvimento** | 3-4 semanas | ⚠️ TODO | Implementação completa + testes automáticos |
-| **4. Testes com Usuários** | 3 semanas | ⚠️ TODO | 8-12 usuários com deficiência |
-| **5. Análise de Dados** | 2 semanas | ⚠️ TODO | Processamento e documentação de resultados |
-| **6. Finalização** | 1 semana | ⚠️ TODO | Revisão + artigo final |
+| **1. Pesquisa** | 2-3 semanas |  Em andamento | Revisão bibliográfica + estudo de normas |
+| **2. Arquitetura** | 2-3 semanas |  TODO | Design técnico + prototipação |
+| **3. Desenvolvimento** | 3-4 semanas |  TODO | Implementação completa + testes automáticos |
+| **4. Testes com Usuários** | 3 semanas |  TODO | 8-12 usuários com deficiência |
+| **5. Análise de Dados** | 2 semanas |  TODO | Processamento e documentação de resultados |
+| **6. Finalização** | 1 semana |  TODO | Revisão + artigo final |
 
 ---
 
-## 📞 Contato
+##  Contato
 
 - **Orientador:** [Seu Nome] — [email]
 - **GitHub Issues:** Reporte bugs e sugira funcionalidades
@@ -197,13 +196,13 @@ git commit -m "docs(api): documentar métodos públicos"
 
 ---
 
-## 📄 Licença
+## Licença
 
 MIT — Livre para usar, modificar e distribuir.
 
 ---
 
-## 📝 Changelog
+##  Changelog
 
 ### v0.1.0 (Atual)
 - [x] Estrutura inicial do projeto
@@ -214,6 +213,6 @@ MIT — Livre para usar, modificar e distribuir.
 
 ---
 
-**Última atualização:** 2026-06-21  
-**Mantenedor:** [Seu Nome]
+**Última atualização:** 25-06-2026  
+**Mantenedor:** João Pedro L.
 

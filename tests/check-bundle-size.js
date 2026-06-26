@@ -9,7 +9,7 @@ const zlib = require('zlib');
 
 const distFile = path.join(__dirname, '..', 'dist', 'accessibility-menu.min.js');
 
-console.log('📦 Verificando tamanho do bundle...\n');
+console.log(' Verificando tamanho do bundle...\n');
 
 if (!fs.existsSync(distFile)) {
   console.error('❌ Arquivo ' + distFile + ' não encontrado');
@@ -32,7 +32,7 @@ zlib.gzip(fileContent, (err, gzipped) => {
 
   const gzippedKB = (gzipped.length / 1024).toFixed(2);
 
-  console.log('📊 Tamanho do Bundle:');
+  console.log(' Tamanho do Bundle:');
   console.log(`   Minificado:     ${sizeKB} KB`);
   console.log(`   Gzip (prod):    ${gzippedKB} KB`);
   console.log();

@@ -4,7 +4,7 @@ Obrigado por considerar contribuir para este projeto de acessibilidade! Este gui
 
 ---
 
-## 📋 Princípios Fundamentais
+##  Princípios Fundamentais
 
 Este projeto é sobre **acessibilidade inclusiva**. Todos os contribuintes devem:
 
@@ -16,7 +16,7 @@ Este projeto é sobre **acessibilidade inclusiva**. Todos os contribuintes devem
 
 ---
 
-## 🚀 Como Contribuir
+##  Como Contribuir
 
 ### Configuração Inicial
 
@@ -133,7 +133,7 @@ Este projeto é sobre **acessibilidade inclusiva**. Todos os contribuintes devem
 
 ---
 
-## 📝 Checklist de Pull Request
+##  Checklist de Pull Request
 
 Antes de submeter um PR, verifique:
 
@@ -173,7 +173,7 @@ Antes de submeter um PR, verifique:
 
 ---
 
-## 🧪 Estrutura de Testes
+##  Estrutura de Testes
 
 ### Testes Automáticos
 ```bash
@@ -236,7 +236,7 @@ npm run check-bundle-size
 
 ---
 
-## 🐛 Reportar Bugs
+##  Reportar Bugs
 
 Use GitHub Issues com template:
 
@@ -277,7 +277,7 @@ Qual critério WCAG viola? (Ex: 2.1.1 Keyboard)
 
 ---
 
-## 💡 Sugestões de Funcionalidades
+##  Sugestões de Funcionalidades
 
 Use GitHub Discussions ou Issues com rótulo `enhancement`:
 
@@ -297,7 +297,7 @@ Qual critério WCAG cobriria isso?
 
 ---
 
-## 📚 Recursos Educacionais
+##  Recursos Educacionais
 
 ### Antes de Contribuir, Leia:
 1. **[WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)**
@@ -314,7 +314,7 @@ Qual critério WCAG cobriria isso?
 
 ---
 
-## 🤝 Código de Conduta
+##  Código de Conduta
 
 - Respeite todos os contribuintes, independentemente de deficiência ou experiência
 - Forneça feedback construtivo e educado
@@ -323,7 +323,7 @@ Qual critério WCAG cobriria isso?
 
 ---
 
-## ❓ Dúvidas?
+##  Dúvidas?
 
 - **Acessibilidade?** → Consulte [docs/WCAG-CHECKLIST.md](./docs/WCAG-CHECKLIST.md)
 - **Arquitetura?** → Leia [AGENTS.md](./AGENTS.md)
@@ -333,7 +333,7 @@ Qual critério WCAG cobriria isso?
 
 ---
 
-## 🎖️ Reconhecimento
+##  Reconhecimento
 
 Todos os contribuintes serão reconhecidos em:
 - [CONTRIBUTORS.md](./CONTRIBUTORS.md)
@@ -342,8 +342,9 @@ Todos os contribuintes serão reconhecidos em:
 
 ---
 
-**Obrigado por contribuir para acessibilidade digital! 🎉**
+**Obrigado por contribuir! 🎉**
 
 ---
 
 Última atualização: 2026-06-21
+~JP

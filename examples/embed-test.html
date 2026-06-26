@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Embed Test - Menu de Acessibilidade</title>
+  <style>
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial; padding: 32px; }
+    .frame { max-width: 900px; margin: 0 auto; }
+    .instructions { background: #f5f7fb; border-left: 4px solid #005a9c; padding: 12px; margin-bottom: 18px; }
+    h1 { color: #005a9c; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>Teste de Incorporação - Menu de Acessibilidade</h1>
+    <div class="instructions">
+      <p>Este exemplo carrega o `accessibility-menu.min.js` gerado localmente e demonstra o botão lateral que abre o painel de acessibilidade.</p>
+      <ol>
+        <li>Verifique se o bundle foi construído: <code>dist/accessibility-menu.min.js</code></li>
+        <li>O botão lateral deve aparecer no centro vertical direito da página.</li>
+        <li>Clique no botão para abrir o painel e testar as opções (fonte, contraste, Libras, etc).</li>
+      </ol>
+    </div>
+
+    <p>Conteúdo de exemplo para verificar foco, leitura e contrastes.</p>
+    <h2>Seção de Conteúdo</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus sit amet interdum nisl. Etiam vitae lectus nec nibh porttitor gravida.</p>
+
+    <p>Links para teste: <a href="#">Link 1</a> · <a href="#">Link 2</a> · <a href="#">Link 3</a></p>
+  </div>
+
+  <!-- Inclusão do bundle local (gerado via npm run build) -->
+  <script src="/dist/accessibility-menu.min.js"></script>
+</body>
+</html>

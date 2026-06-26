@@ -239,11 +239,11 @@ document.addEventListener('keydown', (e) => {
   - [ ] Focus não salta aleatoriamente
 - [ ] Codificar ordem com `tabindex` **apenas se necessário**:
   ```html
-  <!-- ❌ Evitar -->
+  <!--  Evitar -->
   <button tabindex="5">...</button>
   <button tabindex="3">...</button>
   
-  <!-- ✅ Preferir (ordem natural do DOM) -->
+  <!--  Preferir (ordem natural do DOM) -->
   <button>...</button>
   <button>...</button>
   ```
@@ -262,13 +262,13 @@ document.addEventListener('keydown', (e) => {
 - [ ] Nunca remova com `outline: none` sem alternativa
 
 ```css
-/* ✅ Correto */
+/*  Correto */
 button:focus-visible {
   outline: 2px solid #005a9c;
   outline-offset: 2px;
 }
 
-/* ❌ Errado - não remova sem alternativa */
+/*  Errado - não remova sem alternativa */
 button:focus {
   outline: none; /* Nunca */
 }
@@ -285,8 +285,8 @@ button:focus {
 
 **2.5.5 Target Size (Level AAA - Recomendado)**
 - [ ] Botões/elementos focáveis: **≥ 44×44 pixels** (recomendado)
-- [ ] Botão toggle: 50×50 px ✅
-- [ ] Botões do painel: ≥ 44 px height ✅
+- [ ] Botão toggle: 50×50 px 
+- [ ] Botões do painel: ≥ 44 px height 
 
 **Referência:** https://www.w3.org/WAI/WCAG22/Understanding/target-size.html
 

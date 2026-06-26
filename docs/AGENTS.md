@@ -1,4 +1,4 @@
-# Menu de Acessibilidade Universal - Guia para Agentes de IA
+# Menu de Acessibilidade Universal
 
 **Projeto:** Iniciação Científica em Acessibilidade Web  
 **Objetivo:** Desenvolver um componente de menu de acessibilidade universal, "plugável" e conformante com WCAG 2.2 (nível AA) e ABNT NBR 17225.
@@ -293,25 +293,25 @@ customElements.define('accessibility-menu', AccessibilityMenu);
 ## 7. Critérios de Sucesso
 
 ### 7.1 Técnicos
-- ✅ **Conformidade WCAG 2.2 AA:** Score ≥ 95% em testes automáticos (axe)
-- ✅ **Compatibilidade de navegador:** Chrome, Firefox, Safari (últimas 2 versões)
-- ✅ **Compatibilidade com leitores de tela:** NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS)
-- ✅ **Isolamento de CSS:** Nenhuma invasão de estilos no site hospedeiro (Shadow DOM)
-- ✅ **Performance:** Carregamento < 100 ms, tamanho < 50 KB (gzipped)
+-  **Conformidade WCAG 2.2 AA:** Score ≥ 95% em testes automáticos (axe)
+-  **Compatibilidade de navegador:** Chrome, Firefox, Safari (últimas 2 versões)
+-  **Compatibilidade com leitores de tela:** NVDA (Windows), JAWS (Windows), VoiceOver (macOS/iOS)
+-  **Isolamento de CSS:** Nenhuma invasão de estilos no site hospedeiro (Shadow DOM)
+-  **Performance:** Carregamento < 100 ms, tamanho < 50 KB (gzipped)
 
 ### 7.2 Usabilidade
-- ✅ **Acessibilidade por teclado:** 100% das funcionalidades acessíveis
-- ✅ **Navegação clara:** Focus visível (outline 2px), ordem lógica
-- ✅ **Taxa de sucesso de tarefas:** ≥ 80% com usuários com deficiência
-- ✅ **Tempo de tarefa:** Redução de ≥ 20% comparado a site sem menu
-- ✅ **Satisfação do usuário:** SUS Score ≥ 70
+-  **Acessibilidade por teclado:** 100% das funcionalidades acessíveis
+-  **Navegação clara:** Focus visível (outline 2px), ordem lógica
+-  **Taxa de sucesso de tarefas:** ≥ 80% com usuários com deficiência
+-  **Tempo de tarefa:** Redução de ≥ 20% comparado a site sem menu
+-  **Satisfação do usuário:** SUS Score ≥ 70
 
 ### 7.3 Científicos (IC)
-- ✅ **Revisão bibliográfica:** Mínimo 20 fontes confiáveis
-- ✅ **Amostra de testes:** Mínimo 8 usuários com deficiência (grupos diversos)
-- ✅ **Dados coletados:** Quantitativos (métrica-based) + Qualitativos (observação/entrevista)
-- ✅ **Análise rigorosa:** Métodos estatísticos apropriados para dados
-- ✅ **Artigo publicável:** Redação clara, estrutura IMRAD (Introdução, Metodologia, Resultados, Discussão)
+-  **Revisão bibliográfica:** Mínimo 20 fontes confiáveis
+-  **Amostra de testes:** Mínimo 8 usuários com deficiência (grupos diversos)
+-  **Dados coletados:** Quantitativos (métrica-based) + Qualitativos (observação/entrevista)
+-  **Análise rigorosa:** Métodos estatísticos apropriados para dados
+-  **Artigo publicável:** Redação clara, estrutura IMRAD (Introdução, Metodologia, Resultados, Discussão)
 
 ---
 

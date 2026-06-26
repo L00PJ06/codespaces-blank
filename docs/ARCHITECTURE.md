@@ -50,12 +50,12 @@
 │  └──────────────────────────────────────────────────────┘  │
 │                                                              │
 │  Resultado:                                                 │
-│  ✅ Ícone ♿ no canto inferior direito                    │
-│  ✅ Menu expansível com 12+ funcionalidades                │
-│  ✅ Navegação 100% por teclado                             │
-│  ✅ Anúncios para leitores de tela                         │
-│  ✅ Temas dinâmicos                                         │
-│  ✅ Sem conflitos de CSS com site host                     │
+│   Ícone ♿ no canto inferior direito                    │
+│   Menu expansível com 12+ funcionalidades                │
+│   Navegação 100% por teclado                             │
+│   Anúncios para leitores de tela                         │
+│   Temas dinâmicos                                         │
+│   Sem conflitos de CSS com site host                     │
 │                                                              │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -101,10 +101,10 @@ container.attachShadow({ mode: 'open' });
 ```
 
 ### Benefícios:
-- ✅ CSS do menu **não interfere** com CSS do site
-- ✅ CSS do site **não interfere** com CSS do menu
-- ✅ JavaScript isolado
-- ✅ Zero conflitos com bibliotecas (jQuery, Bootstrap, etc.)
+-  CSS do menu **não interfere** com CSS do site
+-  CSS do site **não interfere** com CSS do menu
+-  JavaScript isolado
+-  Zero conflitos com bibliotecas (jQuery, Bootstrap, etc.)
 
 ### Limitação:
 - Shadow DOM não herda estilos do site host
@@ -165,7 +165,7 @@ src/
     ↓
 12. Registrar atalhos globais (Alt+0)
     ↓
-13. ✅ Menu pronto para uso
+13.  Menu pronto para uso
 ```
 
 ---
@@ -295,7 +295,7 @@ Resultado: `dist/accessibility-menu.min.js` (minificado, gzipped)
 **Tamanho:**
 - Não minificado: ~35 KB
 - Minificado: ~12 KB
-- Gzipped: ~4 KB ✅ (< 50 KB meta)
+- Gzipped: ~4 KB  (< 50 KB meta)
 
 **Carregamento:**
 - Não bloqueante (async)

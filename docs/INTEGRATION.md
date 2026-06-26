@@ -1,6 +1,6 @@
 # Guia de Integração - Menu de Acessibilidade Universal
 
-## 🚀 Quick Start (30 segundos)
+##  Quick Start (30 segundos)
 
 ### Opção 1: CDN (Mais Simples)
 
@@ -15,7 +15,7 @@ Adicione esta linha antes do `</body>` no seu HTML:
 
 ---
 
-## 📋 Integração em Diferentes Plataformas
+##  Integração em Diferentes Plataformas
 
 ### WordPress
 
@@ -126,7 +126,7 @@ export class AppComponent implements OnInit {
 
 ---
 
-## ⚙️ Configuração Avançada
+##  Configuração Avançada
 
 ### Inicializar Manualmente
 
@@ -158,7 +158,7 @@ Para customizar cores, adicione CSS customizado **após** carregar o menu:
 
 ---
 
-## 🎨 Personalização de Temas
+##  Personalização de Temas
 
 O menu suporta 3 temas padrão:
 1. **Claro** (padrão)
@@ -169,7 +169,7 @@ Usuários podem trocar temas via checkboxes no menu.
 
 ---
 
-## 🧪 Testes de Integração
+##  Testes de Integração
 
 ### Checklist de Integração
 
@@ -202,49 +202,49 @@ npm run serve
 ## 📱 Responsividade
 
 O menu é **mobile-first** e funciona perfeitamente em:
-- 📱 Smartphones (320px width)
-- 📱 Tablets (768px width)
-- 💻 Desktops (1024px+)
+-  Smartphones (320px width)
+-  Tablets (768px width)
+-  Desktops (1024px+)
 
 No mobile, o painel do menu aparece **acima** do botão para não cobrir conteúdo.
 
 ---
 
-## 🔒 Segurança
+##  Segurança
 
 ### XSS Prevention
-- ✅ Sem uso de `innerHTML` com dados do usuário
-- ✅ Sem `eval()`
-- ✅ Dados salvos em localStorage (não em cookies vulneráveis)
+-  Sem uso de `innerHTML` com dados do usuário
+-  Sem `eval()`
+-  Dados salvos em localStorage (não em cookies vulneráveis)
 
 ### CSRF Protection
-- ✅ Menu não faz requisições HTTP
-- ✅ Tudo é local (JavaScript + localStorage)
+-  Menu não faz requisições HTTP
+-  Tudo é local (JavaScript + localStorage)
 
 ---
 
-## 🌐 Compatibilidade
+##  Compatibilidade
 
 ### Navegadores Suportados
 | Navegador | Versão Mínima | Status |
 |---|---|---|
-| Chrome | 90+ | ✅ Completo |
-| Firefox | 88+ | ✅ Completo |
-| Safari | 14+ | ✅ Completo |
-| Edge | 90+ | ✅ Completo |
-| IE 11 | - | ⚠️ Não suportado |
+| Chrome | 90+ |  Completo |
+| Firefox | 88+ |  Completo |
+| Safari | 14+ |  Completo |
+| Edge | 90+ |  Completo |
+| IE 11 | - |  Não suportado |
 
 ### Leitores de Tela Testados
 | Leitor | SO | Status |
 |---|---|---|
-| NVDA | Windows/Linux | ✅ Testado |
-| JAWS | Windows | ✅ Testado |
-| VoiceOver | macOS/iOS | ✅ Testado |
-| TalkBack | Android | ⚠️ Parcial |
+| NVDA | Windows/Linux |  Testado |
+| JAWS | Windows |  Testado |
+| VoiceOver | macOS/iOS |  Testado |
+| TalkBack | Android |  Parcial |
 
 ---
 
-## 🐛 Troubleshooting
+##  Troubleshooting
 
 ### Problema: Menu não aparece
 
@@ -278,7 +278,7 @@ Se vazio, site pode estar com localStorage desabilitado.
 
 ---
 
-## 📊 Monitoramento
+##  Monitoramento
 
 ### Verificar se Menu Está Ativo
 
@@ -304,7 +304,7 @@ fetch('/api/analytics', {
 
 ---
 
-## 🚀 Deployment
+##  Deployment
 
 ### Build para Produção
 
@@ -328,7 +328,7 @@ Use versão na URL para cache busting:
 
 ---
 
-## 📝 Documentação por Plataforma
+##  Documentação por Plataforma
 
 - **WordPress:** [WordPress Accessibility](https://make.wordpress.org/accessibility/)
 - **Drupal:** [Drupal Accessibility Guidelines](https://www.drupal.org/about/accessibility)
@@ -336,11 +336,11 @@ Use versão na URL para cache busting:
 
 ---
 
-## 🤝 Suporte
+##  Suporte
 
 - **GitHub Issues:** https://github.com/L00PJ06/Menu-Acessibilidade/issues
 - **Discussões:** https://github.com/L00PJ06/Menu-Acessibilidade/discussions
-- **Email:** [seu-email@exemplo.com]
+- **Email:** [lopesjp.120@gmail.com]
 
 ---
 
