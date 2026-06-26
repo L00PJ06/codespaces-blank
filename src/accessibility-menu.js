@@ -228,11 +228,17 @@ const AccessibilityMenu = (function() {
 
     .a11y-menu-container {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
       z-index: 999999;
       font-family: var(--a11y-font-family);
       font-size: var(--a11y-base-font-size);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
     }
 
     .a11y-menu-toggle {
@@ -265,14 +271,16 @@ const AccessibilityMenu = (function() {
     .a11y-menu-panel {
       display: none;
       position: absolute;
-      bottom: 60px;
-      right: 0;
+      /* Aparece à esquerda do botão lateral */
+      right: 64px;
+      top: 50%;
+      transform: translateY(-50%);
       background-color: var(--a11y-bg-light);
       border: 1px solid var(--a11y-border-light);
       border-radius: 8px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
       min-width: 280px;
-      max-width: 320px;
+      max-width: 360px;
       padding: 16px;
       z-index: 101;
     }
@@ -449,15 +457,23 @@ const AccessibilityMenu = (function() {
     }
 
     /* Responsividade */
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
+      /* Em telas pequenas, reposicionar para canto inferior direito como botão flutuante */
       .a11y-menu-container {
-        bottom: 10px;
-        right: 10px;
+        top: auto;
+        right: 12px;
+        bottom: 12px;
+        transform: none;
+        flex-direction: row;
       }
 
       .a11y-menu-panel {
-        min-width: 250px;
-        bottom: 55px;
+        right: 12px;
+        top: auto;
+        bottom: 64px;
+        transform: none;
+        min-width: 240px;
+        max-width: 320px;
       }
     }
 
