@@ -47,8 +47,11 @@ async function run() {
     const sr = host.shadowRoot;
     const toggle = sr.querySelector('#a11y-toggle');
     const panel = sr.querySelector('#a11y-panel');
+    const readingMaskButton = sr.querySelector('#a11y-magnifier');
     results.toggleFound = !!toggle;
     results.panelFound = !!panel;
+    results.readingMaskButtonFound = !!readingMaskButton;
+    results.readingMaskLabel = readingMaskButton ? readingMaskButton.textContent.includes('Máscara') : false;
 
     // Simular clique no toggle
     if (toggle) {

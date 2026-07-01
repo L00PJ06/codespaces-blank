@@ -216,9 +216,9 @@ const AccessibilityMenu = (function() {
               <button
                 id="a11y-magnifier"
                 class="a11y-menu-button"
-                aria-label="Ativar lupa de tela"
+                aria-label="Ativar máscara de leitura"
               >
-                🔍 Lupa
+                📖 Máscara de Leitura
               </button>
             </li>
             <li class="a11y-menu-list-item">
@@ -491,27 +491,48 @@ const AccessibilityMenu = (function() {
 
     .a11y-magnifier {
       position: fixed;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      border: 3px solid rgba(0, 90, 156, 0.9);
-      background: rgba(255, 255, 255, 0.08);
-      box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
       z-index: 999998;
       display: none;
+      background: transparent;
+    }
+
+    .a11y-magnifier__window {
+      position: absolute;
+      width: min(72vw, 520px);
+      max-height: min(72vh, 420px);
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.95);
       overflow: hidden;
-      backdrop-filter: blur(6px);
+      color: #111;
+      padding: 0;
+      pointer-events: auto;
       transform: translate(-50%, -50%);
     }
 
-    .a11y-magnifier::after {
+    .a11y-magnifier__hole {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      background: rgba(0, 0, 0, 0.98);
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .a11y-magnifier__hole::before {
       content: '';
       position: absolute;
-      inset: 4px;
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
-      pointer-events: none;
+      inset: 18px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
     }
 
     :host(.a11y-high-contrast) .a11y-menu-panel {
@@ -567,6 +588,22 @@ const AccessibilityMenu = (function() {
       }
     }
   `;
+
+  /**
+   * Registra atalhos de teclado globais para abrir/fechar o menu.
+   */
+  function registerKeyboardShortcuts() {
+    KeyboardNavigation.registerShortcut(48, true, false, () => {
+      const toggle = shadowRoot && shadowRoot.querySelector('#a11y-toggle');
+      const panel = shadowRoot && shadowRoot.querySelector('#a11y-panel');
+
+      if (!toggle || !panel) return;
+
+      const isOpen = panel.classList.toggle('a11y-open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      KeyboardNavigation[isOpen ? 'openMenu' : 'closeMenu']();
+    });
+  }
 
   /**
    * Inicializa o menu
@@ -728,11 +765,11 @@ const AccessibilityMenu = (function() {
       }
     });
 
-    // Lupa de tela
+    // Máscara de leitura
     shadowRoot.querySelector('#a11y-magnifier').addEventListener('click', () => {
       const enabled = toggleMagnifier();
       PreferencesManager.save('screenMagnifier', enabled);
-      ScreenReaderHelper.announce(enabled ? 'Lupa ativada' : 'Lupa desativada');
+      ScreenReaderHelper.announce(enabled ? 'Máscara de leitura ativada' : 'Máscara de leitura desativada');
     });
 
     // VLibras
@@ -788,61 +825,44 @@ const AccessibilityMenu = (function() {
   }
 
   /**
-   * Cria e retorna o elemento da lupa de tela
+   * Cria e retorna a máscara de leitura
    */
   function createMagnifier() {
-    let magnifier = document.querySelector('.a11y-magnifier');
+    let magnifier = shadowRoot && shadowRoot.querySelector('.a11y-magnifier');
     if (magnifier) return magnifier;
 
     magnifier = document.createElement('div');
     magnifier.className = 'a11y-magnifier';
+    magnifier.setAttribute('aria-hidden', 'true');
 
-    const content = document.createElement('div');
-    content.className = 'a11y-magnifier__content';
-    magnifier.appendChild(content);
+    const windowBox = document.createElement('div');
+    windowBox.className = 'a11y-magnifier__window';
 
-    const pageClone = document.body.cloneNode(true);
-    pageClone.querySelectorAll('script').forEach((node) => node.remove());
-    pageClone.style.position = 'absolute';
-    pageClone.style.top = '0';
-    pageClone.style.left = '0';
-    pageClone.style.width = '100%';
-    pageClone.style.height = '100%';
-    pageClone.style.margin = '0';
-    pageClone.style.pointerEvents = 'none';
+    const hole = document.createElement('div');
+    hole.className = 'a11y-magnifier__hole';
+    windowBox.appendChild(hole);
 
-    content.appendChild(pageClone);
-    document.body.appendChild(magnifier);
+    magnifier.appendChild(windowBox);
+    shadowRoot.appendChild(magnifier);
     return magnifier;
   }
 
   /**
-   * Atualiza posição da lupa de acordo com o cursor
+   * Atualiza a posição do pop-up de leitura conforme o cursor.
    */
   function updateMagnifierPosition(event) {
-    const magnifier = document.querySelector('.a11y-magnifier');
-    if (!magnifier) return;
+    const magnifier = shadowRoot && shadowRoot.querySelector('.a11y-magnifier');
+    const windowBox = magnifier && magnifier.querySelector('.a11y-magnifier__window');
 
-    const content = magnifier.querySelector('.a11y-magnifier__content');
-    const clone = content && content.firstElementChild;
-    const magnification = 1.8;
-    const radius = magnifier.clientWidth / 2;
-    const pageX = event.pageX;
-    const pageY = event.pageY;
+    if (!magnifier || !windowBox) return;
 
-    magnifier.style.left = `${event.clientX}px`;
-    magnifier.style.top = `${event.clientY}px`;
     magnifier.style.display = 'block';
-
-    if (clone) {
-      clone.style.transform = `scale(${magnification})`;
-      clone.style.left = `${radius - pageX * magnification}px`;
-      clone.style.top = `${radius - pageY * magnification}px`;
-    }
+    windowBox.style.left = `${event.clientX}px`;
+    windowBox.style.top = `${event.clientY}px`;
   }
 
   /**
-   * Ativa a lupa de tela
+   * Ativa a máscara de leitura
    */
   function enableMagnifier() {
     const magnifier = createMagnifier();
@@ -853,10 +873,10 @@ const AccessibilityMenu = (function() {
   }
 
   /**
-   * Desativa a lupa de tela
+   * Desativa a máscara de leitura
    */
   function disableMagnifier() {
-    const magnifier = document.querySelector('.a11y-magnifier');
+    const magnifier = shadowRoot && shadowRoot.querySelector('.a11y-magnifier');
     if (magnifier) {
       magnifier.style.display = 'none';
     }
@@ -866,7 +886,7 @@ const AccessibilityMenu = (function() {
   }
 
   /**
-   * Alterna a lupa de tela
+   * Alterna a máscara de leitura
    * @returns {boolean} true se ativada
    */
   function toggleMagnifier() {
@@ -927,36 +947,60 @@ const AccessibilityMenu = (function() {
 
       .a11y-magnifier {
         position: fixed;
-        width: 220px;
-        height: 220px;
-        border-radius: 50%;
-        border: 3px solid rgba(0, 90, 156, 0.9);
-        background: rgba(255, 255, 255, 0.04);
-        box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
         pointer-events: none;
         z-index: 999998;
         display: none;
+        background: transparent;
+      }
+
+      .a11y-magnifier__window {
+        position: absolute;
+        width: min(72vw, 520px);
+        max-height: min(72vh, 420px);
+        border: 3px solid rgba(255, 255, 255, 0.95);
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+        background: rgba(0, 0, 0, 0.95);
         overflow: hidden;
+        color: #111;
+        padding: 0;
+        pointer-events: auto;
         transform: translate(-50%, -50%);
       }
 
-      .a11y-magnifier__content {
-        position: absolute;
-        top: 0;
-        left: 0;
+      .a11y-magnifier__hole {
         width: 100%;
         height: 100%;
-        transform-origin: 0 0;
-        pointer-events: none;
+        min-height: 220px;
+        background: rgba(0, 0, 0, 0.98);
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-radius: 14px;
+        box-sizing: border-box;
+        position: relative;
       }
 
-      .a11y-magnifier::after {
+      .a11y-magnifier__hole::before {
         content: '';
         position: absolute;
-        inset: 4px;
-        border-radius: 50%;
-        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
-        pointer-events: none;
+        inset: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .a11y-magnifier__window h3 {
+        margin: 0 0 12px;
+        font-size: 18px;
+        color: #005a9c;
+      }
+
+      .a11y-magnifier__window p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
       }
     `;
 
@@ -1009,14 +1053,6 @@ const AccessibilityMenu = (function() {
         magnifierButton.classList.add('a11y-active');
       }
     }
-
-    KeyboardNavigation.registerShortcut(48, true, false, () => {
-      // Alt+0
-      const toggle = shadowRoot.querySelector('#a11y-toggle');
-      const panel = shadowRoot.querySelector('#a11y-panel');
-      const isOpen = panel.classList.toggle('a11y-open');
-      toggle.setAttribute('aria-expanded', isOpen);
-    });
   }
 
   /**
