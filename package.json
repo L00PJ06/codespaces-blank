@@ -6,7 +6,7 @@
   "scripts": {
     "build": "webpack --mode production",
     "dev": "webpack --mode development --watch",
-    "serve": "http-server examples -p 8080 -o simple-site.html",
+    "serve": "http-server . -p 8080 -o examples/simple-site.html",
     "test:a11y": "node tests/a11y-tests.js",
     "test:keyboard": "echo 'Testes de teclado devem ser manuais. Use NVDA/VoiceOver.'",
     "test:screenreader": "echo 'Testes de leitor de tela devem ser manuais. Use NVDA/VoiceOver.'",

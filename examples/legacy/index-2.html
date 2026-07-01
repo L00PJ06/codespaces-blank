@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AcessiTech - Menu de Acessibilidade para Iniciação Científica">
+    <title>AcessiTech - Ferramenta de Acessibilidade</title>
+    <link rel="stylesheet" href="style-2.css">
+</head>
+<body>
+    <header>
+        <h1>AcessiTech</h1>
+        <p>Ferramenta de Acessibilidade Digital - Projeto de Iniciação Científica</p>
+    </header>
+
+    <main>
+        <section aria-labelledby="conteudo-principal">
+            <h2 id="conteudo-principal">Bem-vindo ao AcessiTech</h2>
+            <p>Este é um projeto desenvolvido para promover a acessibilidade na web, seguindo as diretrizes WCAG.</p>
+            <p>Experimente as opções de acessibilidade no botão flutuante no canto inferior direito.</p>
+        </section>
+    </main>
+
+    <!-- Menu de Acessibilidade -->
+    <div id="acessibilidade-menu" class="acessibilidade-menu" role="region" aria-label="Menu de Acessibilidade">
+        <button id="btn-acessibilidade" class="btn-acessibilidade" aria-label="Abrir menu de acessibilidade" aria-expanded="false">♿</button>
+        
+        <div class="menu-content" id="menu-content">
+            <h3>Opções de Acessibilidade</h3>
+            
+            <button onclick="toggleLibras()" aria-label="Ativar VLibras">🤟 Tradutor de Libras (VLibras)</button>
+            <button onclick="toggleContraste()" aria-label="Ativar Alto Contraste">🌗 Alto Contraste</button>
+            <button onclick="toggleDarkMode()" aria-label="Ativar Modo Escuro">🌙 Modo Escuro</button>
+            <button onclick="toggleMagnifier()" aria-label="Ativar lupa de tela">🔍 Lupa de Tela</button>
+            
+            <div class="fonte-controls">
+                <button onclick="alterarFonte(-10)" aria-label="Diminuir tamanho da fonte">A-</button>
+                <span id="fonte-atual">100%</span>
+                <button onclick="alterarFonte(10)" aria-label="Aumentar tamanho da fonte">A+</button>
+            </div>
+            
+            <button onclick="toggleGrayscale()" aria-label="Escala de cinza">⬜ Escala de Cinza</button>
+            <button onclick="toggleLowSaturation()" aria-label="Reduzir saturação">🎨 Reduzir Saturação</button>
+            <button onclick="toggleDaltonismo('protanopia')" aria-label="Filtro de daltonismo protanopia">🟡 Protanopia</button>
+            <button onclick="toggleDaltonismo('deuteranopia')" aria-label="Filtro de daltonismo deuteranopia">🟢 Deuteranopia</button>
+            <button onclick="toggleDaltonismo('tritanopia')" aria-label="Filtro de daltonismo tritanopia">🔵 Tritanopia</button>
+            <button onclick="toggleFonteDislexia()" aria-label="Fonte disléxica">🔤 Fonte Disléxica</button>
+            <button onclick="lerTexto()" aria-label="Ler página em voz alta">🔊 Ler Texto em Voz Alta</button>
+            <button onclick="toggleReducedMotion()" aria-label="Reduzir movimentos">✋ Reduzir Movimento</button>
+            <button onclick="toggleModoLeitura()" aria-label="Modo Leitura">📖 Modo Leitura</button>
+            
+            <button onclick="resetarAcessibilidade()" class="reset-btn">🔄 Resetar Tudo</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>Projeto de Iniciação Científica - Mostratec 2026</p>
+    </footer>
+
+    <script src="script-2.js"></script>
+</body>
+</html>

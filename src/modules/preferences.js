@@ -15,6 +15,9 @@ const PreferencesManager = (function() {
     letterSpacing: 0,        // 0, 0.05em, 0.1em, 0.2em
     highContrast: false,     // boolean
     darkMode: false,         // boolean
+    lowSaturation: false,    // boolean
+    openDyslexic: false,     // boolean
+    screenMagnifier: false,  // boolean
     reducedMotion: false,    // boolean
     vlibrasEnabled: false,   // boolean
     screenReaderMode: false, // boolean (ativa anúncios mais verbosos)
@@ -45,7 +48,7 @@ const PreferencesManager = (function() {
    */
   function savePreference(key, value) {
     try {
-      let prefs = loadPreferences();
+      const prefs = loadPreferences();
       prefs[key] = value;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
       return true;

@@ -12,7 +12,6 @@
 const KeyboardNavigation = (function() {
   // Elementos focáveis no menu
   let focusableElements = [];
-  let currentFocusIndex = -1;
   let isMenuOpen = false;
   let menuButton = null;
   let menuPanel = null;

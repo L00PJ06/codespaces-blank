@@ -134,6 +134,30 @@ const AccessibilityMenu = (function() {
                 <span class="a11y-checkbox-label">Alto Contraste</span>
               </label>
             </li>
+
+            <!-- Baixa Saturação -->
+            <li class="a11y-menu-list-item">
+              <label class="a11y-checkbox-container">
+                <input 
+                  type="checkbox" 
+                  id="a11y-low-saturation" 
+                  aria-label="Baixa saturação"
+                />
+                <span class="a11y-checkbox-label">Baixa Saturação</span>
+              </label>
+            </li>
+
+            <!-- Fonte Disléxica -->
+            <li class="a11y-menu-list-item">
+              <label class="a11y-checkbox-container">
+                <input 
+                  type="checkbox" 
+                  id="a11y-open-dyslexic" 
+                  aria-label="Fonte para dislexia"
+                />
+                <span class="a11y-checkbox-label">Fonte Disléxica</span>
+              </label>
+            </li>
           </ul>
         </section>
 
@@ -188,6 +212,15 @@ const AccessibilityMenu = (function() {
         <section class="a11y-menu-section">
           <h3 class="a11y-menu-section-title">Utilitários</h3>
           <ul class="a11y-menu-list">
+            <li class="a11y-menu-list-item">
+              <button
+                id="a11y-magnifier"
+                class="a11y-menu-button"
+                aria-label="Ativar lupa de tela"
+              >
+                🔍 Lupa
+              </button>
+            </li>
             <li class="a11y-menu-list-item">
               <button 
                 id="a11y-reset" 
@@ -398,45 +431,87 @@ const AccessibilityMenu = (function() {
     }
 
     /* Tema Escuro */
-    :host(.a11y-dark) .a11y-menu-panel {
+    :host-context(html.a11y-dark) .a11y-menu-panel {
       background-color: var(--a11y-bg-dark);
       border-color: var(--a11y-border-dark);
       color: var(--a11y-text-dark);
     }
 
-    :host(.a11y-dark) .a11y-menu-header {
+    :host-context(html.a11y-dark) .a11y-menu-header {
       border-bottom-color: var(--a11y-border-dark);
     }
 
-    :host(.a11y-dark) .a11y-menu-header h2 {
+    :host-context(html.a11y-dark) .a11y-menu-header h2 {
       color: var(--a11y-text-dark);
     }
 
-    :host(.a11y-dark) .a11y-menu-button {
+    :host-context(html.a11y-dark) .a11y-menu-button {
       background-color: #2d2d2d;
       border-color: var(--a11y-border-dark);
       color: var(--a11y-text-dark);
     }
 
-    :host(.a11y-dark) .a11y-menu-button:hover {
+    :host-context(html.a11y-dark) .a11y-menu-button:hover {
       background-color: #3a3a3a;
     }
 
-    :host(.a11y-dark) .a11y-checkbox-container {
+    :host-context(html.a11y-dark) .a11y-checkbox-container {
       background-color: #2d2d2d;
       border-color: var(--a11y-border-dark);
       color: var(--a11y-text-dark);
     }
 
-    :host(.a11y-dark) .a11y-checkbox-container:hover {
+    :host-context(html.a11y-dark) .a11y-checkbox-container:hover {
       background-color: #3a3a3a;
     }
 
     /* Tema Alto Contraste */
-    :host(.a11y-high-contrast) .a11y-menu-toggle {
+    :host-context(html.a11y-high-contrast) .a11y-menu-toggle {
       background-color: #000000;
       color: #ffff00;
       border: 3px solid #ffff00;
+    }
+
+    :host-context(html.a11y-low-saturation) .a11y-menu-panel,
+    :host-context(html.a11y-low-saturation) .a11y-menu-button,
+    :host-context(html.a11y-low-saturation) .a11y-checkbox-container {
+      filter: saturate(0.4);
+    }
+
+    :host-context(html.a11y-open-dyslexic) .a11y-menu-panel,
+    :host-context(html.a11y-open-dyslexic) .a11y-menu-button,
+    :host-context(html.a11y-open-dyslexic) .a11y-checkbox-container,
+    :host-context(html.a11y-open-dyslexic) .a11y-checkbox-label,
+    :host-context(html.a11y-open-dyslexic) .a11y-menu-header h2,
+    :host-context(html.a11y-open-dyslexic) .a11y-menu-section-title {
+      font-family: 'OpenDyslexic', Arial, sans-serif;
+      letter-spacing: 0.05em;
+      word-spacing: 0.12em;
+    }
+
+    .a11y-magnifier {
+      position: fixed;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 3px solid rgba(0, 90, 156, 0.9);
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      z-index: 999998;
+      display: none;
+      overflow: hidden;
+      backdrop-filter: blur(6px);
+      transform: translate(-50%, -50%);
+    }
+
+    .a11y-magnifier::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+      pointer-events: none;
     }
 
     :host(.a11y-high-contrast) .a11y-menu-panel {
@@ -445,13 +520,19 @@ const AccessibilityMenu = (function() {
       color: #000000;
     }
 
-    :host(.a11y-high-contrast) .a11y-menu-button {
+    :host-context(html.a11y-high-contrast) .a11y-menu-panel {
+      background-color: #ffff00;
+      border: 3px solid #000000;
+      color: #000000;
+    }
+
+    :host-context(html.a11y-high-contrast) .a11y-menu-button {
       background-color: #ffff00;
       border: 2px solid #000000;
       color: #000000;
     }
 
-    :host(.a11y-high-contrast) .a11y-menu-button:hover {
+    :host-context(html.a11y-high-contrast) .a11y-menu-button:hover {
       background-color: #0000ff;
       color: #ffff00;
     }
@@ -514,6 +595,9 @@ const AccessibilityMenu = (function() {
 
       // 5. Inicializar Helper de Leitor de Tela
       ScreenReaderHelper.init();
+
+      // 5.1. Injetar estilos globais de acessibilidade
+      injectGlobalAccessibilityStyles();
 
       // 6. Restaurar preferências salvas
       restorePreferences();
@@ -599,6 +683,30 @@ const AccessibilityMenu = (function() {
       }
     });
 
+    // Baixa Saturação
+    shadowRoot.querySelector('#a11y-low-saturation').addEventListener('change', (e) => {
+      PreferencesManager.save('lowSaturation', e.target.checked);
+      if (e.target.checked) {
+        document.documentElement.classList.add('a11y-low-saturation');
+        ScreenReaderHelper.announce('Baixa saturação ativada');
+      } else {
+        document.documentElement.classList.remove('a11y-low-saturation');
+        ScreenReaderHelper.announce('Baixa saturação desativada');
+      }
+    });
+
+    // Fonte Disléxica
+    shadowRoot.querySelector('#a11y-open-dyslexic').addEventListener('change', (e) => {
+      PreferencesManager.save('openDyslexic', e.target.checked);
+      if (e.target.checked) {
+        document.documentElement.classList.add('a11y-open-dyslexic');
+        ScreenReaderHelper.announce('Fonte disléxica ativada');
+      } else {
+        document.documentElement.classList.remove('a11y-open-dyslexic');
+        ScreenReaderHelper.announce('Fonte disléxica desativada');
+      }
+    });
+
     // Espaçamento
     shadowRoot.querySelector('#a11y-line-spacing').addEventListener('change', (e) => {
       if (e.target.checked) {
@@ -618,6 +726,13 @@ const AccessibilityMenu = (function() {
       } else {
         ScreenReaderHelper.announce('Movimentos normais');
       }
+    });
+
+    // Lupa de tela
+    shadowRoot.querySelector('#a11y-magnifier').addEventListener('click', () => {
+      const enabled = toggleMagnifier();
+      PreferencesManager.save('screenMagnifier', enabled);
+      ScreenReaderHelper.announce(enabled ? 'Lupa ativada' : 'Lupa desativada');
     });
 
     // VLibras
@@ -673,6 +788,182 @@ const AccessibilityMenu = (function() {
   }
 
   /**
+   * Cria e retorna o elemento da lupa de tela
+   */
+  function createMagnifier() {
+    let magnifier = document.querySelector('.a11y-magnifier');
+    if (magnifier) return magnifier;
+
+    magnifier = document.createElement('div');
+    magnifier.className = 'a11y-magnifier';
+
+    const content = document.createElement('div');
+    content.className = 'a11y-magnifier__content';
+    magnifier.appendChild(content);
+
+    const pageClone = document.body.cloneNode(true);
+    pageClone.querySelectorAll('script').forEach((node) => node.remove());
+    pageClone.style.position = 'absolute';
+    pageClone.style.top = '0';
+    pageClone.style.left = '0';
+    pageClone.style.width = '100%';
+    pageClone.style.height = '100%';
+    pageClone.style.margin = '0';
+    pageClone.style.pointerEvents = 'none';
+
+    content.appendChild(pageClone);
+    document.body.appendChild(magnifier);
+    return magnifier;
+  }
+
+  /**
+   * Atualiza posição da lupa de acordo com o cursor
+   */
+  function updateMagnifierPosition(event) {
+    const magnifier = document.querySelector('.a11y-magnifier');
+    if (!magnifier) return;
+
+    const content = magnifier.querySelector('.a11y-magnifier__content');
+    const clone = content && content.firstElementChild;
+    const magnification = 1.8;
+    const radius = magnifier.clientWidth / 2;
+    const pageX = event.pageX;
+    const pageY = event.pageY;
+
+    magnifier.style.left = `${event.clientX}px`;
+    magnifier.style.top = `${event.clientY}px`;
+    magnifier.style.display = 'block';
+
+    if (clone) {
+      clone.style.transform = `scale(${magnification})`;
+      clone.style.left = `${radius - pageX * magnification}px`;
+      clone.style.top = `${radius - pageY * magnification}px`;
+    }
+  }
+
+  /**
+   * Ativa a lupa de tela
+   */
+  function enableMagnifier() {
+    const magnifier = createMagnifier();
+    magnifier.style.display = 'block';
+    document.addEventListener('mousemove', updateMagnifierPosition);
+    document.documentElement.classList.add('a11y-screen-magnifier');
+    return true;
+  }
+
+  /**
+   * Desativa a lupa de tela
+   */
+  function disableMagnifier() {
+    const magnifier = document.querySelector('.a11y-magnifier');
+    if (magnifier) {
+      magnifier.style.display = 'none';
+    }
+    document.removeEventListener('mousemove', updateMagnifierPosition);
+    document.documentElement.classList.remove('a11y-screen-magnifier');
+    return false;
+  }
+
+  /**
+   * Alterna a lupa de tela
+   * @returns {boolean} true se ativada
+   */
+  function toggleMagnifier() {
+    const magnifier = createMagnifier();
+    const isActive = magnifier.style.display !== 'block';
+
+    if (isActive) {
+      enableMagnifier();
+    } else {
+      disableMagnifier();
+    }
+
+    return isActive;
+  }
+
+  /**
+   * Injeta estilos globais para os recursos de acessibilidade do site
+   */
+  function injectGlobalAccessibilityStyles() {
+    if (document.getElementById('a11y-global-style')) return;
+
+    const style = document.createElement('style');
+    style.id = 'a11y-global-style';
+    style.textContent = `
+      @import url('https://cdnjs.cloudflare.com/ajax/libs/open-dyslexic/0.0.1/OpenDyslexic.css');
+
+      html.a11y-dark, html.a11y-dark body {
+        background-color: #121212 !important;
+        color: #f5f5f5 !important;
+      }
+
+      html.a11y-dark body * {
+        background-color: transparent !important;
+        color: inherit !important;
+        border-color: #666 !important;
+      }
+
+      html.a11y-high-contrast, html.a11y-high-contrast body {
+        background-color: #000000 !important;
+        color: #ffffff !important;
+      }
+
+      html.a11y-high-contrast body * {
+        background-color: transparent !important;
+        color: inherit !important;
+        border-color: #ffffff !important;
+      }
+
+      html.a11y-low-saturation {
+        filter: saturate(0.4) !important;
+      }
+
+      html.a11y-open-dyslexic, html.a11y-open-dyslexic body, html.a11y-open-dyslexic body * {
+        font-family: 'OpenDyslexic', Arial, sans-serif !important;
+        letter-spacing: 0.05em !important;
+        word-spacing: 0.12em !important;
+      }
+
+      .a11y-magnifier {
+        position: fixed;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 3px solid rgba(0, 90, 156, 0.9);
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+        z-index: 999998;
+        display: none;
+        overflow: hidden;
+        transform: translate(-50%, -50%);
+      }
+
+      .a11y-magnifier__content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transform-origin: 0 0;
+        pointer-events: none;
+      }
+
+      .a11y-magnifier::after {
+        content: '';
+        position: absolute;
+        inset: 4px;
+        border-radius: 50%;
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
+        pointer-events: none;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  /**
    * Restaura preferências salvas
    */
   function restorePreferences() {
@@ -695,26 +986,30 @@ const AccessibilityMenu = (function() {
       contrastCheckbox.checked = prefs.highContrast;
     }
 
-    // Restaurar espaçamento
-    if (prefs.lineSpacing) {
-      applyLineSpacing();
-      const spacingCheckbox = shadowRoot.querySelector('#a11y-line-spacing');
-      if (spacingCheckbox) {
-        spacingCheckbox.checked = true;
+    const saturationCheckbox = shadowRoot.querySelector('#a11y-low-saturation');
+    if (saturationCheckbox) {
+      saturationCheckbox.checked = prefs.lowSaturation;
+      if (prefs.lowSaturation) {
+        document.documentElement.classList.add('a11y-low-saturation');
       }
     }
 
-    // Restaurar VLibras
-    if (prefs.vlibrasEnabled) {
-      LibrasIntegration.restore();
+    const dyslexicCheckbox = shadowRoot.querySelector('#a11y-open-dyslexic');
+    if (dyslexicCheckbox) {
+      dyslexicCheckbox.checked = prefs.openDyslexic;
+      if (prefs.openDyslexic) {
+        document.documentElement.classList.add('a11y-open-dyslexic');
+      }
     }
-  }
 
-  /**
-   * Registra atalhos de teclado globais
-   * Alt+0: Abrir/Fechar menu
-   */
-  function registerKeyboardShortcuts() {
+    if (prefs.screenMagnifier) {
+      enableMagnifier();
+      const magnifierButton = shadowRoot.querySelector('#a11y-magnifier');
+      if (magnifierButton) {
+        magnifierButton.classList.add('a11y-active');
+      }
+    }
+
     KeyboardNavigation.registerShortcut(48, true, false, () => {
       // Alt+0
       const toggle = shadowRoot.querySelector('#a11y-toggle');
