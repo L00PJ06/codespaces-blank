@@ -100,7 +100,7 @@ npm run check-bundle-size
 ##  Documentação
 
 - **[AGENTS.md](./AGENTS.md)** — Guia completo (leia primeiro!)
-- **[.github/copilot-instructions.md](./.github/copilot-instructions.md)** — Instruções Copilot
+- **[.github/copilot-instructions.md](./.github/copilot-instructions.md)** — Instruções
 - **[docs/WCAG-CHECKLIST.md](./docs/WCAG-CHECKLIST.md)** — Conformidade WCAG 2.2 em detalhes
 - **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)** — Arquitetura técnica (a criar)
 
@@ -212,6 +212,6 @@ MIT — Livre para usar, modificar e distribuir.
 
 ---
 
-**Última atualização:** 25-06-2026  
+**Última atualização:** 30-06-2026  
 **Mantenedor:** João Pedro L
 
